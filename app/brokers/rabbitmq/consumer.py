@@ -1,7 +1,7 @@
 import json
 from app.brokers.rabbitmq.connection import get_channel
 from app.handlers.ai_handler import handle_request
-
+from app.brokers.rabbitmq.queues import QUEUES
 
 def start_consumer():
 
@@ -9,7 +9,7 @@ def start_consumer():
 
     #  Declare queue (must match Node)
     channel.queue_declare(
-        queue="ai_request_queue",
+        queue=QUEUES["AI_REQUEST"],
         durable=True
     )
 
@@ -18,7 +18,7 @@ def start_consumer():
 
     # Bind consumer
     channel.basic_consume(
-        queue="ai_request_queue",
+        queue=QUEUES["AI_REQUEST"],
         on_message_callback=handle_request
     )
 
