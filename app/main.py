@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 import threading 
 
-from app.routes import eta, ranking
+#from app.routes import eta, ranking
 from app.brokers.rabbitmq.connection import init_rabbitmq
 from app.brokers.rabbitmq.consumer import start_consumer 
 
@@ -36,8 +36,8 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-app.include_router(eta.router, prefix="/eta")
-app.include_router(ranking.router, prefix="/ranking")
+#app.include_router(eta.router, prefix="/eta")
+#app.include_router(ranking.router, prefix="/ranking")
 
 
 @app.get("/")

@@ -1,9 +1,12 @@
-def calculate_eta(data):
-    
+def calculate_eta(distance_km: float, speed_kmh: float = 30) -> int:
+    """
+    Calculate ETA in minutes based on distance.
+    Default speed assumes bike mechanic movement.
+    """
 
-    distance_km = data.get("distance_km", 5)
-    traffic_factor = data.get("traffic_factor", 1.2)
+    if distance_km <= 0:
+        return 0
 
-    eta = (distance_km / 30) * 60 * traffic_factor
+    eta_minutes = (distance_km / speed_kmh) * 60
 
-    return round(eta, 2)
+    return int(round(eta_minutes))
