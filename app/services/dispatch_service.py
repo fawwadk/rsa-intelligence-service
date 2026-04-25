@@ -8,13 +8,17 @@ def process_request(data, mechanics):
     Main dispatch orchestrator
     """
 
+    #print("Incoming request For mechanics:", mechanics)
+    print("Incoming data form assistance service:",data)
+
     # Extract data
-    user_lat = data.get("latitude")
-    user_lng = data.get("longitude")
+    user_location = data.get("userLocation", {})
+    user_lat = user_location.get("latitude")
+    user_lng = user_location.get("longitude")
     issue_code = data.get("issueCode")
     issue_text = data.get("issueText", "")
 
-    #print("Incoming request:", data)
+    # print("Issue Text:", issue_text)
 
     # Get issue rule
     rule = ISSUE_CODES.get(issue_code, {

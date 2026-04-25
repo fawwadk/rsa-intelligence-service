@@ -8,8 +8,7 @@ def find_nearest_mechanic(user_lat, user_lng, mechanics):
 
     nearest_mechanic = None
     min_distance = float("inf")
-    #print("min_distance", min_distance)
-
+    
     for mechanic in mechanics:
 
         # skip unavailable mechanics
@@ -19,9 +18,11 @@ def find_nearest_mechanic(user_lat, user_lng, mechanics):
         distance = haversine(
             user_lat,
             user_lng,
-            mechanic["lat"],
-            mechanic["lng"]
+            mechanic["latitude"],
+            mechanic["longitude"]
         )
+
+        
 
         if distance < min_distance:
             min_distance = distance

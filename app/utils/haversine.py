@@ -1,6 +1,8 @@
 from math import radians, sin, cos, sqrt, atan2
 
 def haversine(lat1, lon1, lat2, lon2):
+
+    print("haversine:",lat1, lon1)
     R = 6371  # Earth radius in km
 
     dlat = radians(lat2 - lat1)

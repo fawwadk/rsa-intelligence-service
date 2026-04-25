@@ -5,15 +5,10 @@ import pika
 from app.services.dispatch_service import process_request
 
 def handle_request(ch, method, properties, body):
-
+  
     data = json.loads(body.decode("utf-8"))
     
-    # dummy mechanics (later from DB)
-    mechanics = [
-        {"id": 1, "lat": 28.61, "lng": 77.20, "available": True},
-        {"id": 2, "lat": 28.70, "lng": 77.25, "available": True},
-    ]
-
+    mechanics = data.get("mechanics", []) 
     #  CALL DISPATCH HERE
     result = process_request(data, mechanics)
     response = {
@@ -21,7 +16,9 @@ def handle_request(ch, method, properties, body):
         "result": result
     }
 
-    #print("FINAL RESPONSE:", result)
+    #print("FINAL RESPONSE:", response)
+
+    
     #  SEND BACK TO NODE (IMPORTANT PART)
     ch.basic_publish(
         exchange="",

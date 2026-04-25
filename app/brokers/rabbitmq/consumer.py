@@ -22,7 +22,9 @@ def start_consumer():
         on_message_callback=handle_request
     )
 
-    print("Intelligence Service Listening on ai_request_queue...")
+    #print("CONSUMING QUEUE:", QUEUES["AI_REQUEST"])
+
+    #print("Intelligence Service Listening on ai_request_queue...")
 
     # Start listening (blocking call)
     channel.start_consuming()
