@@ -11,15 +11,15 @@ def find_nearest_mechanic(user_lat, user_lng, mechanics):
     
     for mechanic in mechanics:
 
-        # skip unavailable mechanics
+       
         if not mechanic.get("available", True):
             continue
 
         distance = haversine(
             user_lat,
             user_lng,
-            mechanic["latitude"],
-            mechanic["longitude"]
+            mechanic["lat"],
+            mechanic["lng"]
         )
 
         
